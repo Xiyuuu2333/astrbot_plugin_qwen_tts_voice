@@ -1,0 +1,64 @@
+{
+  "enabled": {
+    "description": "启用机器人语音回复",
+    "type": "bool",
+    "default": true
+  },
+  "model": {
+    "description": "百炼 TTS 模型名",
+    "type": "string",
+    "default": "qwen-audio-3.1-tts-flash"
+  },
+  "voice": {
+    "description": "音色 ID",
+    "type": "string",
+    "default": "anxiaolan_v3.1"
+  },
+  "speech_rate": {
+    "description": "语速倍率（0.5 ~ 2.0）",
+    "type": "float",
+    "default": 1.1,
+    "hint": "推荐 1.1 倍速，自然灵动不拖沓"
+  },
+  "qwen_provider_source_id": {
+    "description": "复用 AstrBot 的百炼源 ID",
+    "type": "string",
+    "default": "qwen",
+    "hint": "自动读取 cmd_config.json 中对应源的 API Key，直接抵扣百炼节省计划"
+  },
+  "random_voice_probability": {
+    "description": "日常短句随机发语音概率（0 ~ 1）",
+    "type": "float",
+    "default": 0.16,
+    "hint": "默认 0.16（约每 6 条短回复随机冒出 1 条语音）；设为 0 可关闭随机触发"
+  },
+  "random_cooldown_seconds": {
+    "description": "随机语音冷却时间（秒）",
+    "type": "int",
+    "default": 240,
+    "hint": "同一会话随机发过语音后至少间隔多少秒才再次随机触发（点名要语音不受此冷却限制）"
+  },
+  "min_chars": {
+    "description": "随机转语音最短字数",
+    "type": "int",
+    "default": 4
+  },
+  "max_chars": {
+    "description": "随机转语音最长字数",
+    "type": "int",
+    "default": 68,
+    "hint": "超过此字数或含网址/代码块的回复自动保持文字，不发冗长语音"
+  },
+  "dual_output": {
+    "description": "发语音时同时保留文字气泡",
+    "type": "bool",
+    "default": false,
+    "hint": "关闭时更像真人直接发一条 QQ 语音条；开启后会语音+文字一起发"
+  },
+  "allow_in_group": {
+    "description": "群聊是否允许发语音",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭后仅私聊发语音"
+  }
+}
